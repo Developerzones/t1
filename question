@@ -1,0 +1,77 @@
+import numpy as np
+
+class neurons:
+    
+    def __init__(self,val,target):
+        
+        self.val=val
+        self.target= target
+        self.w0=0
+        self.wi=0
+        self.out=0
+        
+
+def sigmoid(x):
+    
+    return 1/(1+np.exp(-x))
+
+def sigmoid_derv(x):
+    return x *(1-x)
+    
+data = []
+
+coeff = 0.1
+
+for i in range(3):
+    
+    val = float(input("Enter the Input Value"))
+    
+    target = float(input(f"Enter the Target Vaule of {val} : "))
+    
+    data.append(neurons(val,target))
+    
+
+for i in range(len(data)):
+    
+    if i == 0:
+        
+        w0 = -1.0
+        
+        wi = -0.3
+        
+    else:
+        
+        w0 = data[i-1].w0
+        
+        wi = data[i-1].wi
+        
+        
+        
+    aop = w0 + (wi * data[i].val)
+    
+    out = sigmoid(aop)
+    
+    data[i].out= out
+    
+    
+    delta = (data[i].target - out)*sigmoid_derv(out)
+    
+    corr = coeff* delta * out
+    
+    
+    data[i].w0 = corr+ w0
+    
+    data[i].wi = corr+ wi
+    
+    
+print("\n Value \t  Target \t Actual \t W0 \t w1")
+
+for d in data:
+    
+    print(f"{d.val:2f} \t {d.target:.2f} \t{d.out:.4f} \t {d.w0:.4f} \t {d.wi:.4f}")
+    
+    
+    
+        
+        
+        
